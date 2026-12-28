@@ -5,6 +5,7 @@ on:
     # Add or remove branch names here. master and *-results are not tested.
     branches:
       - develop
+  workflow_dispatch:
 
 permissions:
   contents: write
