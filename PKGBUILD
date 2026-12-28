@@ -7,6 +7,101 @@
 # Contributor: Vasiliy Stelmachenok <ventureo@yandex.ru>
 # Contributor: Thomas Baechler <thomas@archlinux.org>
 
+# =============================================================================
+# MPATCH – HORDOZHATÓ KÉZIKÖNYV A PKGBUILD-BEN
+# =============================================================================
+#
+# MI ÉS MIÉRT
+# -----------
+# Az mpatch fuzzy patchelő: a patch hunks részeit hasonlósági algoritmussal
+# illeszti, nem kizárólag sorszám vagy bájt-pontos kontextus alapján.
+# Elavultabb patch-kontextusnál is segíthet, de a fuzzy illesztés kockázatos:
+# rossz helyre is kerülhet módosítás. Ezért buildnél kötelező az --atomic.
+#
+# FELISMERT BEMENETI FORMÁTUMOK
+# ----------------------------
+# 1. Unified Diff             (--- a/... / +++ b/...)
+# 2. Markdown diff blokk      (```diff ... ```)
+# 3. Aider Search/Replace    (<<<<<<< SEARCH ... ======= ... >>>>>>> REPLACE)
+# 4. Conflict Markers         (<<<< ==== >>>> – fájlútvonal nélkül)
+#
+# A jelen PKGBUILD patchfájljai Unified Diff formátumúak.
+#
+# FORMÁTUM-LIMITÁCIÓK
+# -------------------
+# Az mpatch nem alkalmazza az alábbiakat:
+#   - Git rename/copy: "rename from" / "copy from"
+#   - Git binary patch: "GIT binary patch"
+#   - symlink/submodule módosítások
+#   - context diff ("diff -c"); ezt unified diffre ("diff -u") kell alakítani
+#
+# Ezek nem fuzzy illesztési hibák. Ilyenkor a patch-et át kell írni vagy ki
+# kell venni; a --fuzz-factor csökkentése/növelése nem oldja meg.
+#
+# FONTOS OPCIÓK
+# -------------
+# --fuzz-factor N
+#   Hasonlósági küszöb 0.0–1.0 között. A tool alapértéke 0.7.
+#   0.0: fuzzy illesztés kikapcsolva; az egzakt és whitespace-t toleráló
+#        illesztés továbbra is működik. Nem bájt-pontos GNU patch mód.
+#   0.5: laza, csak diagnosztikai célra.
+#   0.7: alapértelmezett ajánlott érték.
+#   0.9: szigorúbb illesztés.
+#   1.0: gyakorlatilag tökéletes egyezés szükséges.
+#
+# -a / --atomic / --all-or-nothing
+#   Egyetlen mpatch híváson belül minden-vagy-semmi írási garancia.
+#   Buildnél kötelező: ha bármelyik hunk elbukik, az adott hívás nem ír
+#   részleges módosítást a célfájlokba.
+#   Az atomicitás és a fuzz-factor egymástól független beállítások.
+#   A teljes patch-sorozat nem egyetlen tranzakció: a korábban sikeresen
+#   alkalmazott külön patch-ek megmaradnak, ha egy későbbi patch elbukik.
+#
+# -R
+#   A patch megfordítása (add <-> remove).
+#
+# --dry-run
+#   Előnézet: nem írja át a fájlokat.
+#
+# -c / --clipboard
+#   Vágólapról olvas; buildhez nem szükséges.
+#
+# - / stdin
+#   Standard bemenetről olvas; buildhez nem szükséges.
+#
+# -v / --verbose
+#   Ismételhető részletesség:
+#     -v     info
+#     -vv    debug
+#     -vvv   trace
+#     -vvvv  trace + debug riport
+#
+# -h / --help
+#   Súgó.
+#
+# EXIT KÓDOK ÉS ÜRES PATCH
+# ------------------------
+# Siker: exit 0. Hiba: exit 1.
+# Üres vagy nem felismert patch figyelmeztetéssel exit 0 értékkel is
+# visszatérhet, ezért a _mpatch_apply külön ellenőrzi a fájl létezését
+# és nem üres tartalmát.
+#
+# DEBUG WORKFLOW HIBA ESETÉN
+# --------------------------
+# A _mpatch_apply sikertelenség esetén automatikusan újrafuttatja a patchet
+# -vvvv --dry-run módban, a kimenetet és a riportot ide mentve:
+#   ${srcdir}/mpatch-debug/
+#
+# Elsőként mindig a formátum-limitációkat kell ellenőrizni:
+#   grep -E 'rename from|copy from|GIT binary patch|^diff -c ' <patch>
+# Csak ezután érdemes a fuzz-factort diagnosztikai célból lazítani.
+#
+# Hasznos kézi tesztelés a zárt kernelmodul forrásán:
+#   mpatch --dry-run --fuzz-factor 0.7 \
+#     ${srcdir}/<patch> ${srcdir}/${_pkg}/kernel/
+#
+# =============================================================================
+
 pkgbase=nvidia-580xx-utils
 pkgname=('nvidia-580xx-utils' 'opencl-nvidia-580xx' 'nvidia-580xx-dkms' 'nvidia-580xx-open-dkms' 'nvidia-580xx-settings' 'mhwd-nvidia-580xx')
 pkgver=580.196.11
@@ -14,10 +109,26 @@ pkgrel=1
 arch=('x86_64')
 url="https://www.nvidia.com/"
 license=('LicenseRef-NVIDIA-Driver-License-Agreement')
-makedepends=('desktop-file-utils' 'nvidia-driver-assistant')
+makedepends=('desktop-file-utils' 'nvidia-driver-assistant' 'mpatch-git')
 options=('!strip')
 _pkg="NVIDIA-Linux-x86_64-${pkgver}"
 _pkg_open="NVIDIA-kernel-module-source-${pkgver}"
+
+# =============================================================================
+# MPATCH KONFIGURÁCIÓ
+# =============================================================================
+
+_mpatch_opts=(
+    --atomic
+)
+
+_mpatch_debug_opts=(
+    -vvvv
+    --dry-run
+)
+
+_mpatch_debug_on_failure=1
+
 source=(
         '99-ignore-abi.conf'
         'nvidia-drm-outputclass.conf'
@@ -33,7 +144,8 @@ source=(
         'limit-vram-usage'
         'fix-hw-cursor-kde.patch'
         '0005-uvm-Guard-bottom-half-queue-flush-on-suspend.patch'
-        'Fix-build-on-Linux-7.4.patch')
+        'Fix-build-on-Linux-7.4.patch'
+        'series.resolved')
 sha256sums=('f770d2741f01bc12cd7a48adb9c2ee9340724b90ef65fea793ed39f6c3e88266'
             'be99ff3def641bb900c2486cce96530394c5dc60548fc4642f19d3a4c784134d'
             'f77a5247a3ba63e9fad3a3b2822d0fcfa51e0f79b5a90bd79bf08ea34b64ab07'
@@ -48,7 +160,55 @@ sha256sums=('f770d2741f01bc12cd7a48adb9c2ee9340724b90ef65fea793ed39f6c3e88266'
             'b14f7a65359c05c373ddfc750cd4cf086a48e815489d93ad5cbe1dbf84bf8f5a'
             'c1a1cf05dd12efd67858180461ad97a6ebe206b55b56df207854b322ce734613'
             'e5ed3b47e03065115b1dcb82f45b7f4f64fa7739570e563ceaf1338f5835c564'
-            '44bf77b6575b6e4cd8a1736e477d897322c4d02c5fa95fc9937ddeaf29905532')
+            '44bf77b6575b6e4cd8a1736e477d897322c4d02c5fa95fc9937ddeaf29905532'
+            '0a9d2a7ae9e96b570418ab3e7b4ce045f05dc04945cb00c8c72bf68f3d063331')
+
+# =============================================================================
+# MPATCH WRAPPER
+# =============================================================================
+
+_mpatch_apply() {
+    local _patchfile="$1"
+    local _targetdir="$2"
+    local _patchname
+    local _rc
+
+    _patchname=$(basename "$_patchfile")
+
+    if [ ! -s "$_patchfile" ]; then
+        echo "!!! HIBA: üres patchfájl: $_patchname" >&2
+        return 1
+    fi
+
+    mpatch "${_mpatch_opts[@]}" "$_patchfile" "$_targetdir"
+    _rc=$?
+
+    if [ "$_rc" -eq 0 ]; then
+        return 0
+    fi
+
+    echo "!!! mpatch FAILED (rc=$_rc): $_patchname" >&2
+
+    if [ "${_mpatch_debug_on_failure}" = "1" ]; then
+        local _dbgdir="${srcdir}/mpatch-debug"
+
+        mkdir -p "$_dbgdir"
+
+        (
+            cd "$_targetdir" &&
+            mpatch "${_mpatch_debug_opts[@]}" "$_patchfile" .
+        ) > "$_dbgdir/${_patchname}.stdout" 2>&1 || true
+
+        find "${_targetdir}" -maxdepth 1 \
+            -name 'mpatch-debug-report-*.md' \
+            -exec mv {} "$_dbgdir/${_patchname}.report.md" \
+            2>/dev/null || true
+
+        echo ">>> Debug riport: $_dbgdir/${_patchname}.report.md" >&2
+    fi
+
+    return "$_rc"
+}
 
 create_links() {
     # create soname links
@@ -65,28 +225,104 @@ prepare() {
     cd "${_pkg}"
     bsdtar -xf nvidia-persistenced-init.tar.bz2
 
-    # Enable modeset by default
-    # This avoids various issue, when Simplefb is used
-    # https://gitlab.archlinux.org/archlinux/packaging/packages/nvidia-utils/-/issues/14
-    # https://github.com/rpmfusion/nvidia-kmod/blob/master/make_modeset_default.patch
-    patch -Np1 -i "${srcdir}/0001-Enable-atomic-kernel-modesetting-by-default.patch" -d "${srcdir}/${_pkg}/kernel/"
-    patch -Np1 -i "${srcdir}/fix-hw-cursor-kde.patch" -d "${srcdir}/${_pkg}/kernel/"
+    # Apply the patch series from series.resolved.
+    if [ ! -f "${srcdir}/series.resolved" ]; then
+        echo "!!! HIBA: hiányzik a series.resolved"
+        exit 1
+    fi
 
-    # Fix nvidia_uvm NULL pointer dereference on suspend on GPUs without
-    # replayable fault support (Maxwell)
-    # https://github.com/NVIDIA/open-gpu-kernel-modules/pull/1340
-    patch -Np1 -i "${srcdir}/0005-uvm-Guard-bottom-half-queue-flush-on-suspend.patch" -d "${srcdir}/${_pkg}/kernel/"
+    local -a _patches_to_apply=()
+    local -a _patch_targets_to_apply=()
+    local _line
+    local _target
+    local _patch
+    local _extra
+    local _targetdir
+    local _patchfile
+    local _n=0
+    local _total
+    local _i
 
-    # Linux 7.4
-    patch -Np1 -i "${srcdir}/Fix-build-on-Linux-7.4.patch" -d "${srcdir}/${_pkg}/kernel/"
+    while IFS= read -r _line || [ -n "$_line" ]; do
+        _line="${_line%$'\r'}"
+        _line="${_line#"${_line%%[![:space:]]*}"}"
+        _line="${_line%"${_line##*[![:space:]]}"}"
 
-    # Fix for https://bugs.archlinux.org/task/74886
-    # NVIDIA-open
-    patch -Np1 -i "${srcdir}/0001-Enable-atomic-kernel-modesetting-by-default.patch" -d "${srcdir}/${_pkg_open}/kernel-open/"
-    patch -Np1 -i "${srcdir}/0002-Add-IBT-support.patch" -d "${srcdir}/${_pkg_open}/"
+        [[ -z "$_line" || "$_line" == \#* ]] && continue
 
-    # Linux 7.4
-    patch -Np1 -i "${srcdir}/Fix-build-on-Linux-7.4.patch" -d "${srcdir}/${_pkg_open}/kernel-open/"
+        IFS='|' read -r _target _patch _extra <<< "$_line"
+        _target="${_target#"${_target%%[![:space:]]*}"}"
+        _target="${_target%"${_target##*[![:space:]]}"}"
+        _patch="${_patch#"${_patch%%[![:space:]]*}"}"
+        _patch="${_patch%"${_patch##*[![:space:]]}"}"
+
+        if [[ -z "$_target" || -z "$_patch" || -n "$_extra" ]]; then
+            echo "!!! HIBA: hibás series.resolved sor: $_line"
+            exit 1
+        fi
+
+        case "$_target" in
+            closed-kernel)
+                _targetdir="${srcdir}/${_pkg}/kernel"
+                ;;
+            open-kernel)
+                _targetdir="${srcdir}/${_pkg_open}/kernel-open"
+                ;;
+            open-root)
+                _targetdir="${srcdir}/${_pkg_open}"
+                ;;
+            *)
+                echo "!!! HIBA: ismeretlen patch cél: $_target"
+                exit 1
+                ;;
+        esac
+
+        _patches_to_apply+=("$_patch")
+        _patch_targets_to_apply+=("$_targetdir")
+    done < "${srcdir}/series.resolved"
+
+    _total=${#_patches_to_apply[@]}
+
+    if [ "$_total" -eq 0 ]; then
+        echo "!!! HIBA: a series.resolved nem tartalmaz aktív patchet"
+        exit 1
+    fi
+
+    echo ">>> Kernel patch-sorozat alkalmazása mpatch-csel"
+    echo ">>> Aktív patchek száma: $_total"
+    echo ">>> Opciók: ${_mpatch_opts[*]}"
+
+    for (( _i = 0; _i < _total; _i++ )); do
+        _n=$((_n + 1))
+        _patch="${_patches_to_apply[$_i]}"
+        _targetdir="${_patch_targets_to_apply[$_i]}"
+        _patchfile="${srcdir}/${_patch}"
+
+        if [ ! -f "$_patchfile" ]; then
+            echo "!!! HIBA: hiányzó patch: $_patchfile"
+            exit 1
+        fi
+
+        if [ ! -s "$_patchfile" ]; then
+            echo "!!! HIBA: üres patch: $_patch"
+            exit 1
+        fi
+
+        if [ ! -d "$_targetdir" ]; then
+            echo "!!! HIBA: hiányzó patch célkönyvtár: $_targetdir"
+            exit 1
+        fi
+
+        printf '[%3d/%d] %s -> %s\n' "$_n" "$_total" "$_patch" "$_targetdir"
+
+        _mpatch_apply "$_patchfile" "$_targetdir" || {
+            echo "!!! PATCH FAILED: $_patch"
+            exit 1
+        }
+    done
+
+    echo ">>> Mind a $_n patch sikeresen alkalmazva."
+
 
     # Attempt to make builds reproducible
     sed -i "s/^NV_BUILD_HOST.*/NV_BUILD_HOST ?= manjaro/" "${srcdir}/${_pkg_open}/utils.mk"

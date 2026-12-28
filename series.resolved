@@ -1,0 +1,20 @@
+# NVIDIA 580.xx kernel patch series
+#
+# Format: <target>|<patch>
+#
+# Targets:
+#   closed-kernel  -> NVIDIA proprietary kernel/ directory
+#   open-kernel    -> NVIDIA open-source kernel-open/ directory
+#   open-root      -> root of NVIDIA open-source module source
+#
+# Keep the entries in the same order as the original prepare() calls.
+# A patch may appear more than once when it targets different source trees.
+
+closed-kernel|0001-Enable-atomic-kernel-modesetting-by-default.patch
+closed-kernel|fix-hw-cursor-kde.patch
+closed-kernel|0005-uvm-Guard-bottom-half-queue-flush-on-suspend.patch
+closed-kernel|Fix-build-on-Linux-7.4.patch
+
+open-kernel|0001-Enable-atomic-kernel-modesetting-by-default.patch
+open-root|0002-Add-IBT-support.patch
+open-kernel|Fix-build-on-Linux-7.4.patch
