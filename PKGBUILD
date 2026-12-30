@@ -146,6 +146,8 @@ source=(
         '0005-uvm-Guard-bottom-half-queue-flush-on-suspend.patch'
         'Fix-build-on-Linux-7.4.patch'
         'warning-aggregate-mask.patch'
+        'fix-unused-edid-counters.patch'
+        'fix-unused-nvkms-evo-assert-index.patch'
         'series.resolved')
 sha256sums=('f770d2741f01bc12cd7a48adb9c2ee9340724b90ef65fea793ed39f6c3e88266'
             'be99ff3def641bb900c2486cce96530394c5dc60548fc4642f19d3a4c784134d'
@@ -163,7 +165,9 @@ sha256sums=('f770d2741f01bc12cd7a48adb9c2ee9340724b90ef65fea793ed39f6c3e88266'
             'e5ed3b47e03065115b1dcb82f45b7f4f64fa7739570e563ceaf1338f5835c564'
             '44bf77b6575b6e4cd8a1736e477d897322c4d02c5fa95fc9937ddeaf29905532'
             '59ac82d7303add6fda622b1993c00e61459e603ec1a434b42f36b4c816d64291'
-            '622f7e58e08c748e80fb6d0aa212a7e1c76f3c711c53b4170df35b0fb77b5f04')
+            '4224d61caea2b711e755a1de582dbf2d2867c8b41668971524cda86088d59b92'
+            '2bf035274d99edbf9d7775e11d04dd5f5284028f9dd4fcfe334022dfc7a8ea53'
+            '80750113fff44a2ade2645a16b14c626e9e1835ccf0232f962f6f885d1a351f6')
 
 # =============================================================================
 # MPATCH WRAPPER

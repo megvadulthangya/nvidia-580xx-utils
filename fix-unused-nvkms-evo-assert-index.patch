@@ -1,0 +1,23 @@
+--- a/src/nvidia-modeset/src/nvkms-evo.c
++++ b/src/nvidia-modeset/src/nvkms-evo.c
+@@ -387,16 +387,20 @@
+     NVDevEvoPtr pDevEvo = pDispEvo->pDevEvo;
+     NvU32 orIndex =
+         GetSorIndexToAttachConnector(pConnectorEvo, isPrimaryHead);
++#if defined(DEBUG)
+     NvU32 i;
++#endif
+ 
+     nvAssert(orIndex != NV_INVALID_OR);
+     nvAssert(!(pConnectorEvo->or.ownerHeadMask[orIndex] & NVBIT(head)));
+     nvAssert(pHeadState->activeRmId != 0);
+ 
++#if defined(DEBUG)
+     FOR_EACH_INDEX_IN_MASK(32, i, pConnectorEvo->or.ownerHeadMask[orIndex]) {
+         nvAssert(pTimings->protocol ==
+                  pDispEvo->headState[i].timings.protocol);
+     } FOR_EACH_INDEX_IN_MASK_END;
++#endif
+ 
+     pConnectorEvo->or.ownerHeadMask[orIndex] |= NVBIT(head);
+ 

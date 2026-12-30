@@ -1,0 +1,24 @@
+--- a/src/common/modeset/timing/nvt_edidext_861.c
++++ b/src/common/modeset/timing/nvt_edidext_861.c
+@@ -1026,9 +1026,7 @@
+     NvU8                     kth           = 0;
+     NvU8                     extKth        = 0;
+     NvU8                     DTDCount      = 0;
+-    NvU8                     extDTDCount   = 0;
+     NvU8                     DIDT7Count    = 0;
+-    NvU8                     DIDT10Count   = 0;
+     NvU8                     OVTCount      = 0;
+ 
+     if (flag == FROM_CTA861_EXTENSION || flag == FROM_DISPLAYID_13_DATA_BLOCK)
+@@ -1057,9 +1055,9 @@
+         for (j = 0; j < pInfo->total_timings; j++)
+         {
+             if (NVT_IS_DTD(pInfo->timing[j].etc.status))                  DTDCount++;
+-            else if (NVT_IS_EXT_DTD(pInfo->timing[j].etc.status))         extDTDCount++;
++            else if (NVT_IS_EXT_DTD(pInfo->timing[j].etc.status))         { /* Counter intentionally omitted. */ }
+             else if (NVT_IS_CTA861_DID_T7(pInfo->timing[j].etc.status))   DIDT7Count++;
+-            else if (NVT_IS_CTA861_DID_T10(pInfo->timing[j].etc.status))  DIDT10Count++;
++            else if (NVT_IS_CTA861_DID_T10(pInfo->timing[j].etc.status))  { /* Counter intentionally omitted. */ }
+             else if (NVT_TIMING_IS_OVT(pInfo->timing[j].etc.flag))        OVTCount++;
+         }
+     }
