@@ -18,3 +18,4 @@ closed-kernel|Fix-build-on-Linux-7.4.patch
 open-kernel|0001-Enable-atomic-kernel-modesetting-by-default.patch
 open-root|0002-Add-IBT-support.patch
 open-kernel|Fix-build-on-Linux-7.4.patch
+open-root|warning-aggregate-mask.patch

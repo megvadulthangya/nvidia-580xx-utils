@@ -145,6 +145,7 @@ source=(
         'fix-hw-cursor-kde.patch'
         '0005-uvm-Guard-bottom-half-queue-flush-on-suspend.patch'
         'Fix-build-on-Linux-7.4.patch'
+        'warning-aggregate-mask.patch'
         'series.resolved')
 sha256sums=('f770d2741f01bc12cd7a48adb9c2ee9340724b90ef65fea793ed39f6c3e88266'
             'be99ff3def641bb900c2486cce96530394c5dc60548fc4642f19d3a4c784134d'
@@ -161,7 +162,8 @@ sha256sums=('f770d2741f01bc12cd7a48adb9c2ee9340724b90ef65fea793ed39f6c3e88266'
             'c1a1cf05dd12efd67858180461ad97a6ebe206b55b56df207854b322ce734613'
             'e5ed3b47e03065115b1dcb82f45b7f4f64fa7739570e563ceaf1338f5835c564'
             '44bf77b6575b6e4cd8a1736e477d897322c4d02c5fa95fc9937ddeaf29905532'
-            '0a9d2a7ae9e96b570418ab3e7b4ce045f05dc04945cb00c8c72bf68f3d063331')
+            '59ac82d7303add6fda622b1993c00e61459e603ec1a434b42f36b4c816d64291'
+            '622f7e58e08c748e80fb6d0aa212a7e1c76f3c711c53b4170df35b0fb77b5f04')
 
 # =============================================================================
 # MPATCH WRAPPER
