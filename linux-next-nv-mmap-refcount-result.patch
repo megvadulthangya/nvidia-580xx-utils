@@ -1,0 +1,14 @@
+--- a/nvidia/nv-mmap.c
++++ b/nvidia/nv-mmap.c
+@@ -918,8 +918,10 @@
+     if (interrupted)
+     {
+         // Clean up on error: release refcount and dep_map
+-        refcount_sub_and_test(NV_VMA_LOCK_OFFSET, &vma->vm_refcnt);
++        NvBool detached;
++        detached = refcount_sub_and_test(NV_VMA_LOCK_OFFSET, &vma->vm_refcnt);
+         rwsem_release(&vma->vmlock_dep_map, _RET_IP_);
++        WARN_ON_ONCE(detached);
+         return NV_FALSE;
+     }
+ 

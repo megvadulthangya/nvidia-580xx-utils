@@ -1,0 +1,384 @@
+--- a/nvidia/nv-procfs.c
++++ b/nvidia/nv-procfs.c
+@@ -329,7 +329,7 @@
+         return retval;
+     }
+ 
+-    retval = single_open(file, nv_procfs_read_registry, nvpp);
++    retval = NV_PROCFS_OPEN_SEQ(file, nv_procfs_read_registry, nvpp);
+     if (retval < 0)
+     {
+         nv_procfs_close_file(nvpp);
+@@ -339,7 +339,7 @@
+     retval = nv_down_read_interruptible(&nv_system_pm_lock);
+     if (retval < 0)
+     {
+-        single_release(inode, file);
++        NV_PROCFS_RELEASE_SEQ(inode, file);
+         nv_procfs_close_file(nvpp);
+     }
+ 
+@@ -424,7 +424,7 @@
+ done:
+     up_read(&nv_system_pm_lock);
+ 
+-    single_release(inode, file);
++    NV_PROCFS_RELEASE_SEQ(inode, file);
+ 
+     nv_procfs_close_file(nvpp);
+ 
+@@ -497,7 +497,11 @@
+ static ssize_t
+ nv_procfs_write_file(
+     struct file   *file,
++    #if defined(NV_PROC_OPS_WRITE_BUF_PRESENT)
++    char *buffer,
++#else
+     const char __user *buffer,
++#endif
+     size_t count,
+     loff_t *pos
+ )
+@@ -525,6 +529,10 @@
+ 
+     proc_buffer = &((char *)nvpp->data)[nvpp->off];
+ 
++    #if defined(NV_PROC_OPS_WRITE_BUF_PRESENT)
++        memcpy(proc_buffer, buffer, count);
++        nvpp->off += count;
++    #else
+     if (copy_from_user(proc_buffer, buffer, count))
+     {
+         nv_printf(NV_DBG_ERRORS, "NVRM: failed to copy in proc data!\n");
+@@ -534,8 +542,10 @@
+     {
+         nvpp->off += count;
+     }
+-
+-    *pos = nvpp->off;
++    #endif
++
++    if (pos)
++        *pos = nvpp->off;
+ 
+ done:
+     up(&nvpp->sp_lock);
+@@ -544,12 +554,21 @@
+ }
+ 
+ static nv_proc_ops_t nv_procfs_registry_fops = {
+-     NV_PROC_OPS_SET_OWNER()
++    NV_PROC_OPS_SET_OWNER()
++#if defined(NV_PROC_OPS_WRITE_BUF_PRESENT)
++    .proc_show = nv_procfs_read_registry,
++    .proc_open = nv_procfs_open_registry,
++    .proc_write_buf = nv_procfs_write_file,
++    .proc_write_size = NV_PROC_WRITE_BUFFER_SIZE - 1,
++    .proc_release = nv_procfs_close_registry,
++#else
++     
+     .NV_PROC_OPS_OPEN    = nv_procfs_open_registry,
+     .NV_PROC_OPS_READ    = seq_read,
+     .NV_PROC_OPS_WRITE   = nv_procfs_write_file,
+     .NV_PROC_OPS_LSEEK   = seq_lseek,
+     .NV_PROC_OPS_RELEASE = nv_procfs_close_registry,
++#endif
+ };
+ 
+ #if defined(CONFIG_PM)
+@@ -566,7 +585,11 @@
+ static ssize_t
+ nv_procfs_write_suspend_depth(
+     struct file *file,
++    #if defined(NV_PROC_OPS_WRITE_BUF_PRESENT)
++    char *buf,
++#else
+     const char __user *buf,
++#endif
+     size_t count,
+     loff_t *pos
+ )
+@@ -584,12 +607,17 @@
+         return -EINVAL;
+     }
+ 
++    #if defined(NV_PROC_OPS_WRITE_BUF_PRESENT)
++        count = min(count, sizeof(kbuf) - 1);
++        memcpy(kbuf, buf, count);
++    #else
+     if (copy_from_user(kbuf, buf, count))
+     {
+         return -EFAULT;
+     }
+ 
+     count = min(count, sizeof(kbuf) - 1);
++    #endif
+     for (i = 0; i < count && isalpha(kbuf[i]); i++);
+     kbuf[i] = '\0';
+ 
+@@ -619,16 +647,22 @@
+     struct file *file
+ )
+ {
+-    return single_open(file, nv_procfs_show_suspend_depth, NULL);
++    return NV_PROCFS_OPEN_SEQ(file, nv_procfs_show_suspend_depth, NULL);
+ }
+ 
+ static nv_proc_ops_t nv_procfs_suspend_depth_fops = {
+-     NV_PROC_OPS_SET_OWNER()
++    NV_PROC_OPS_SET_OWNER()
++#if defined(NV_PROC_OPS_WRITE_BUF_PRESENT)
++    .proc_show = nv_procfs_show_suspend_depth,
++    .proc_write_buf = nv_procfs_write_suspend_depth,
++#else
++     
+     .NV_PROC_OPS_OPEN    = nv_procfs_open_suspend_depth,
+     .NV_PROC_OPS_READ    = seq_read,
+     .NV_PROC_OPS_WRITE   = nv_procfs_write_suspend_depth,
+     .NV_PROC_OPS_LSEEK   = seq_lseek,
+     .NV_PROC_OPS_RELEASE = single_release
++#endif
+ };
+ 
+ static int
+@@ -644,7 +678,11 @@
+ static ssize_t
+ nv_procfs_write_suspend(
+     struct file *file,
++    #if defined(NV_PROC_OPS_WRITE_BUF_PRESENT)
++    char *buf,
++#else
+     const char __user *buf,
++#endif
+     size_t count,
+     loff_t *pos
+ )
+@@ -664,12 +702,17 @@
+         return -EINVAL;
+     }
+ 
++    #if defined(NV_PROC_OPS_WRITE_BUF_PRESENT)
++        count = min(count, sizeof(kbuf) - 1);
++        memcpy(kbuf, buf, count);
++    #else
+     if (copy_from_user(kbuf, buf, count))
+     {
+         return -EFAULT;
+     }
+ 
+     count = min(count, sizeof(kbuf) - 1);
++    #endif
+     for (i = 0; i < count && isalpha(kbuf[i]); i++);
+     kbuf[i] = '\0';
+ 
+@@ -701,16 +744,22 @@
+     struct file *file
+ )
+ {
+-    return single_open(file, nv_procfs_show_suspend, NULL);
++    return NV_PROCFS_OPEN_SEQ(file, nv_procfs_show_suspend, NULL);
+ }
+ 
+ static nv_proc_ops_t nv_procfs_suspend_fops = {
+-     NV_PROC_OPS_SET_OWNER()
++    NV_PROC_OPS_SET_OWNER()
++#if defined(NV_PROC_OPS_WRITE_BUF_PRESENT)
++    .proc_show = nv_procfs_show_suspend,
++    .proc_write_buf = nv_procfs_write_suspend,
++#else
++     
+     .NV_PROC_OPS_OPEN    = nv_procfs_open_suspend,
+     .NV_PROC_OPS_READ    = seq_read,
+     .NV_PROC_OPS_WRITE   = nv_procfs_write_suspend,
+     .NV_PROC_OPS_LSEEK   = seq_lseek,
+     .NV_PROC_OPS_RELEASE = single_release
++#endif
+ };
+ 
+ #endif
+@@ -757,7 +806,7 @@
+         return retval;
+     }
+ 
+-    retval = single_open(file, nv_procfs_show_exercise_error_forwarding, nvpp);
++    retval = NV_PROCFS_OPEN_SEQ(file, nv_procfs_show_exercise_error_forwarding, nvpp);
+     if (retval < 0)
+     {
+         nv_procfs_close_file(nvpp);
+@@ -767,7 +816,7 @@
+     retval = nv_down_read_interruptible(&nv_system_pm_lock);
+     if (retval < 0)
+     {
+-        single_release(inode, file);
++        NV_PROCFS_RELEASE_SEQ(inode, file);
+         nv_procfs_close_file(nvpp);
+     }
+ 
+@@ -809,7 +858,7 @@
+ done:
+     up_read(&nv_system_pm_lock);
+ 
+-    single_release(inode, file);
++    NV_PROCFS_RELEASE_SEQ(inode, file);
+ 
+     nv_procfs_close_file(nvpp);
+ 
+@@ -817,10 +866,19 @@
+ }
+ 
+ static nv_proc_ops_t nv_procfs_exercise_error_forwarding_fops = {
+-     NV_PROC_OPS_SET_OWNER()
++    NV_PROC_OPS_SET_OWNER()
++#if defined(NV_PROC_OPS_WRITE_BUF_PRESENT)
++    .proc_show = nv_procfs_show_exercise_error_forwarding,
++    .proc_open = nv_procfs_open_exercise_error_forwarding,
++    .proc_write_buf = nv_procfs_write_file,
++    .proc_write_size = NV_PROC_WRITE_BUFFER_SIZE - 1,
++    .proc_release = nv_procfs_close_exercise_error_forwarding,
++#else
++     
+     .NV_PROC_OPS_OPEN    = nv_procfs_open_exercise_error_forwarding,
+     .NV_PROC_OPS_WRITE   = nv_procfs_write_file,
+     .NV_PROC_OPS_RELEASE = nv_procfs_close_exercise_error_forwarding,
++#endif
+ };
+ 
+ static int
+@@ -862,7 +920,7 @@
+         return retval;
+     }
+ 
+-    retval = single_open(file, nv_procfs_read_unbind_lock, nvpp);
++    retval = NV_PROCFS_OPEN_SEQ(file, nv_procfs_read_unbind_lock, nvpp);
+     if (retval < 0)
+     {
+         nv_procfs_close_file(nvpp);
+@@ -872,7 +930,7 @@
+     retval = nv_down_read_interruptible(&nv_system_pm_lock);
+     if (retval < 0)
+     {
+-        single_release(inode, file);
++        NV_PROCFS_RELEASE_SEQ(inode, file);
+         nv_procfs_close_file(nvpp);
+     }
+ 
+@@ -936,7 +994,7 @@
+ done:
+     up_read(&nv_system_pm_lock);
+ 
+-    single_release(inode, file);
++    NV_PROCFS_RELEASE_SEQ(inode, file);
+ 
+     nv_procfs_close_file(nvpp);
+ 
+@@ -945,11 +1003,20 @@
+ 
+ static nv_proc_ops_t nv_procfs_unbind_lock_fops = {
+     NV_PROC_OPS_SET_OWNER()
++#if defined(NV_PROC_OPS_WRITE_BUF_PRESENT)
++    .proc_show = nv_procfs_read_unbind_lock,
++    .proc_open = nv_procfs_open_unbind_lock,
++    .proc_write_buf = nv_procfs_write_file,
++    .proc_write_size = NV_PROC_WRITE_BUFFER_SIZE - 1,
++    .proc_release = nv_procfs_close_unbind_lock,
++#else
++    
+     .NV_PROC_OPS_OPEN    = nv_procfs_open_unbind_lock,
+     .NV_PROC_OPS_READ    = seq_read,
+     .NV_PROC_OPS_WRITE   = nv_procfs_write_file,
+     .NV_PROC_OPS_LSEEK   = seq_lseek,
+     .NV_PROC_OPS_RELEASE = nv_procfs_close_unbind_lock,
++#endif
+ };
+ 
+ static const char*
+@@ -1098,7 +1165,7 @@
+         return retval;
+     }
+ 
+-    retval = single_open(file, nv_procfs_read_offline_pages, nvpp);
++    retval = NV_PROCFS_OPEN_SEQ(file, nv_procfs_read_offline_pages, nvpp);
+     if (retval < 0)
+     {
+         nv_procfs_close_file(nvpp);
+@@ -1108,7 +1175,7 @@
+     retval = nv_down_read_interruptible(&nv_system_pm_lock);
+     if (retval < 0)
+     {
+-        single_release(inode, file);
++        NV_PROCFS_RELEASE_SEQ(inode, file);
+         nv_procfs_close_file(nvpp);
+     }
+ 
+@@ -1126,7 +1193,7 @@
+ 
+     up_read(&nv_system_pm_lock);
+ 
+-    single_release(inode, file);
++    NV_PROCFS_RELEASE_SEQ(inode, file);
+ 
+     nv_procfs_close_file(nvpp);
+ 
+@@ -1183,7 +1250,7 @@
+         return retval;
+     }
+ 
+-    retval = single_open(file, nv_procfs_read_numa_status, nvpp);
++    retval = NV_PROCFS_OPEN_SEQ(file, nv_procfs_read_numa_status, nvpp);
+     if (retval < 0)
+     {
+         nv_procfs_close_file(nvpp);
+@@ -1193,7 +1260,7 @@
+     retval = nv_down_read_interruptible(&nv_system_pm_lock);
+     if (retval < 0)
+     {
+-        single_release(inode, file);
++        NV_PROCFS_RELEASE_SEQ(inode, file);
+         nv_procfs_close_file(nvpp);
+     }
+ 
+@@ -1275,7 +1342,7 @@
+ 
+     up_read(&nv_system_pm_lock);
+ 
+-    single_release(inode, file);
++    NV_PROCFS_RELEASE_SEQ(inode, file);
+ 
+     nv_procfs_close_file(nvpp);
+ 
+@@ -1284,19 +1351,35 @@
+ 
+ static const nv_proc_ops_t nv_procfs_numa_status_fops = {
+     NV_PROC_OPS_SET_OWNER()
++#if defined(NV_PROC_OPS_WRITE_BUF_PRESENT)
++    .proc_show = nv_procfs_read_numa_status,
++    .proc_open = nv_procfs_open_numa_status,
++    .proc_write_buf = nv_procfs_write_file,
++    .proc_write_size = NV_PROC_WRITE_BUFFER_SIZE - 1,
++    .proc_release = nv_procfs_close_numa_status,
++#else
++    
+     .NV_PROC_OPS_OPEN    = nv_procfs_open_numa_status,
+     .NV_PROC_OPS_READ    = seq_read,
+     .NV_PROC_OPS_WRITE   = nv_procfs_write_file,
+     .NV_PROC_OPS_LSEEK   = seq_lseek,
+     .NV_PROC_OPS_RELEASE = nv_procfs_close_numa_status,
++#endif
+ };
+ 
+ static const nv_proc_ops_t nv_procfs_offline_pages_fops = {
+     NV_PROC_OPS_SET_OWNER()
++#if defined(NV_PROC_OPS_WRITE_BUF_PRESENT)
++    .proc_show = nv_procfs_read_offline_pages,
++    .proc_open = nv_procfs_open_offline_pages,
++    .proc_release = nv_procfs_close_offline_pages,
++#else
++    
+     .NV_PROC_OPS_OPEN    = nv_procfs_open_offline_pages,
+     .NV_PROC_OPS_READ    = seq_read,
+     .NV_PROC_OPS_LSEEK   = seq_lseek,
+     .NV_PROC_OPS_RELEASE = nv_procfs_close_offline_pages,
++#endif
+ };
+ 
+ static int

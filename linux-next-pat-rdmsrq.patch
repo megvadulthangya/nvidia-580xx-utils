@@ -1,0 +1,22 @@
+--- a/nvidia/nv-pat.c
++++ b/nvidia/nv-pat.c
+@@ -47,8 +47,19 @@
+ #endif
+ 
+ 
++#if defined(NV_RDMSRQ_RETURNS_VALUE)
++#define NV_READ_PAT_ENTRIES(pat1, pat2) \
++    do { \
++        NvU64 __pat_value = rdmsrq(0x277); \
++        (pat1) = (unsigned long)(NvU32)(__pat_value & 0xFFFFFFFFULL); \
++        (pat2) = (unsigned long)(NvU32)(__pat_value >> 32); \
++    } while (0)
++#define NV_WRITE_PAT_ENTRIES(pat1, pat2) \
++    wrmsrq(0x277, ((NvU64)(NvU32)(pat1)) | (((NvU64)(NvU32)(pat2)) << 32))
++#else
+ #define NV_READ_PAT_ENTRIES(pat1, pat2)   rdmsr(0x277, (pat1), (pat2))
+ #define NV_WRITE_PAT_ENTRIES(pat1, pat2)  wrmsr(0x277, (pat1), (pat2))
++#endif
+ #define NV_PAT_ENTRY(pat, index) \
+     (((pat) & (0xff << ((index)*8))) >> ((index)*8))
+ 

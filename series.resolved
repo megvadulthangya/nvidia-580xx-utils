@@ -18,6 +18,59 @@ closed-kernel|Fix-build-on-Linux-7.4.patch
 open-kernel|0001-Enable-atomic-kernel-modesetting-by-default.patch
 open-root|0002-Add-IBT-support.patch
 open-kernel|Fix-build-on-Linux-7.4.patch
+open-kernel|linux74-uvm-vma-conftest.patch
+open-kernel|linux74-uvm-vma-kbuild.patch
+open-kernel|linux74-uvm-vma-predicates.patch
 open-root|warning-aggregate-mask.patch
 open-root|fix-unused-edid-counters.patch
 open-root|fix-unused-nvkms-evo-assert-index.patch
+closed-kernel|fix-nv-imp-defined-warning.patch
+open-kernel|fix-nv-imp-defined-warning.patch
+
+closed-kernel|linux-next-rdmsrq-conftest.patch
+closed-kernel|linux-next-rdmsrq-kbuild.patch
+closed-kernel|linux-next-rdmsrq-nv-c.patch
+
+open-kernel|linux-next-rdmsrq-conftest.patch
+open-kernel|linux-next-rdmsrq-kbuild.patch
+open-kernel|linux-next-rdmsrq-nv-c.patch
+
+# Linux-next procfs, PAT and dma-buf compatibility
+closed-kernel|linux-next-procfs-conftest.patch
+closed-kernel|linux-next-procfs-kbuild.patch
+closed-kernel|linux-next-pat-rdmsrq.patch
+closed-kernel|linux-next-procfs-utils.patch
+closed-kernel|linux-next-procfs.patch
+closed-kernel|linux-next-procfs-caps.patch
+open-kernel|linux-next-procfs-conftest.patch
+open-kernel|linux-next-procfs-kbuild.patch
+open-kernel|linux-next-pat-rdmsrq.patch
+open-kernel|linux-next-procfs-utils.patch
+open-kernel|linux-next-procfs.patch
+open-kernel|linux-next-procfs-caps.patch
+open-kernel|linux-next-dmabuf-sgt.patch
+
+closed-kernel|linux-next-drm-connector-conftest.patch
+closed-kernel|linux-next-drm-connector-kbuild.patch
+closed-kernel|linux-next-drm-connector-create-state.patch
+open-kernel|linux-next-drm-connector-conftest.patch
+open-kernel|linux-next-drm-connector-kbuild.patch
+open-kernel|linux-next-drm-connector-create-state.patch
+
+# Linux 7.4 dma_fence_init() flags API
+closed-kernel|linux-next-dma-fence-init-closed-conftest.patch
+closed-kernel|linux-next-dma-fence-init-closed-kbuild.patch
+closed-kernel|linux-next-dma-fence-init-closed-calls.patch
+open-kernel|linux-next-dma-fence-init-open-conftest.patch
+open-kernel|linux-next-dma-fence-init-open-kbuild.patch
+open-kernel|linux-next-dma-fence-init-open-calls.patch
+
+# Procfs no-op release macro: avoid unused-value warning
+closed-kernel|linux-next-procfs-release-noop.patch
+open-kernel|linux-next-procfs-release-noop.patch
+
+# nv-mmap refcount_sub_and_test return-value handling
+closed-kernel|linux-next-nv-mmap-refcount-result.patch
+
+# libspdm_check_crypto_backend prototype
+open-kernel|linux-next-libspdm-check-crypto-backend-prototype.patch

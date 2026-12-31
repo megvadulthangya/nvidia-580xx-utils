@@ -1,0 +1,39 @@
+--- a/conftest.sh
++++ b/conftest.sh
+@@ -2827,6 +2827,36 @@
+ 
+             compile_check_conftest "$CODE" "NV_PROC_OPS_PRESENT" "" "types"
+         ;;
++
++    proc_ops_write_buf)
++        #
++        # linux 7.4 / linux-next: procfs owns the userspace copy and uses
++        # proc_write_buf() / proc_show() instead of the old __user callbacks.
++        #
++        CODE="
++        #include <linux/proc_fs.h>
++        int conftest_proc_ops_write_buf(void) {
++            return offsetof(struct proc_ops, proc_write_buf);
++        }"
++        compile_check_conftest "$CODE" "NV_PROC_OPS_WRITE_BUF_PRESENT" "" "types"
++    ;;
++
++    dma_buf_map_sgt)
++        #
++        # linux-next renamed dma_buf_map_attachment() to dma_buf_map_sgt().
++        # Function conftests are inverted: a zero-argument call deliberately
++        # mismatches the new two-argument prototype when the function exists.
++        # If it does not exist, the compiler leaves an unresolved symbol.
++        #
++        CODE="
++        #include <linux/dma-buf.h>
++        void conftest_dma_buf_map_sgt(void) {
++            dma_buf_map_sgt();
++        }"
++        compile_check_conftest "$CODE" "NV_DMA_BUF_MAP_SGT_PRESENT" "" "functions"
++    ;;
++
++
+ 
+         drm_crtc_state_has_async_flip)
+             #

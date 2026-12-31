@@ -1,0 +1,25 @@
+--- a/conftest.sh
++++ b/conftest.sh
+@@ -2524,6 +2524,22 @@
+             }"
+ 
+             compile_check_conftest "$CODE" "NV_DRM_CONNECTOR_FUNCS_HAVE_MODE_IN_NAME" "" "functions"
++        ;;
++
++        drm_connector_funcs_has_atomic_create_state)
++            #
++            # Determine if drm_connector_funcs has an 'atomic_create_state' function pointer.
++            #
++            # Added by commit 6db0e11f4806 ("drm/connector: Add new atomic_create_state callback")
++            # in v7.3-rc1.
++            #
++            CODE="
++            #include <drm/drm_atomic_helper.h>
++            int conftest_drm_connector_funcs_has_atomic_create_state(void) {
++                return offsetof(struct drm_connector_funcs, atomic_create_state);
++            }"
++
++            compile_check_conftest "$CODE" "NV_DRM_CONNECTOR_FUNCS_HAS_ATOMIC_CREATE_STATE" "" "types"
+         ;;
+ 
+         drm_connector_has_vrr_capable_property)

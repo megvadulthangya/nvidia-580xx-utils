@@ -1,0 +1,10 @@
+--- a/nvidia/libspdm_internal_crypt_lib.c
++++ b/nvidia/libspdm_internal_crypt_lib.c
+@@ -27,6 +27,7 @@
+ #include "os-interface.h"
+ #include "internal_crypt_lib.h"
+ #include "library/cryptlib.h"
++#include "nvspdm_cryptlib_extensions.h"
+ 
+ bool libspdm_check_crypto_backend(void)
+ {

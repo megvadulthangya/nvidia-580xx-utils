@@ -1,0 +1,40 @@
+--- a/nvidia/nv.c
++++ b/nvidia/nv.c
+@@ -304,7 +304,10 @@
+ )
+ {
+ #if (defined(MSR_K8_SYSCFG) || defined(MSR_AMD64_SYSCFG)) && defined(NVCPU_X86_64)
++    NvU64 msr_val;
++#if !defined(NV_RDMSRQ_RETURNS_VALUE)
+     NvU32 lo_val, hi_val;
++#endif
+ 
+     if (!nv_is_sme_supported())
+     {
+@@ -312,14 +315,24 @@
+     }
+ 
+ #if defined(MSR_AMD64_SYSCFG)
++#if defined(NV_RDMSRQ_RETURNS_VALUE)
++    msr_val = rdmsrq(MSR_AMD64_SYSCFG);
++#else
+     rdmsr(MSR_AMD64_SYSCFG, lo_val, hi_val);
++    msr_val = ((NvU64)hi_val << 32) | lo_val;
++#endif
+ #if defined(MSR_AMD64_SYSCFG_MEM_ENCRYPT)
+-    return (lo_val & MSR_AMD64_SYSCFG_MEM_ENCRYPT) ? NV_TRUE : NV_FALSE;
++    return (msr_val & MSR_AMD64_SYSCFG_MEM_ENCRYPT) ? NV_TRUE : NV_FALSE;
+ #endif //defined(MSR_AMD64_SYSCFG_MEM_ENCRYPT)
+ #elif defined(MSR_K8_SYSCFG)
++#if defined(NV_RDMSRQ_RETURNS_VALUE)
++    msr_val = rdmsrq(MSR_K8_SYSCFG);
++#else
+     rdmsr(MSR_K8_SYSCFG, lo_val, hi_val);
++    msr_val = ((NvU64)hi_val << 32) | lo_val;
++#endif
+ #if defined(MSR_K8_SYSCFG_MEM_ENCRYPT)
+-    return (lo_val & MSR_K8_SYSCFG_MEM_ENCRYPT) ? NV_TRUE : NV_FALSE;
++    return (msr_val & MSR_K8_SYSCFG_MEM_ENCRYPT) ? NV_TRUE : NV_FALSE;
+ #endif //defined(MSR_K8_SYSCFG_MEM_ENCRYPT)
+ #endif //defined(MSR_AMD64_SYSCFG)
+ #else

@@ -1,0 +1,35 @@
+--- a/conftest.sh
++++ b/conftest.sh
+@@ -4922,6 +4922,32 @@
+             compile_check_conftest "$CODE" "NV_FOLIO_TEST_SWAPCACHE_PRESENT" "" "functions"
+         ;;
+ 
++    vma_is_mm_backed)
++            #
++            # Determine if the vma_is_mm_backed() function is present.
++            #
++            CODE="
++            #include <linux/mm.h>
++            int conftest_vma_is_mm_backed(struct vm_area_struct *vma) {
++                return vma_is_mm_backed();
++            }"
++
++            compile_check_conftest "$CODE" "NV_VMA_IS_MM_BACKED_PRESENT" "" "functions"
++        ;;
++
++    vma_is_hugetlb)
++            #
++            # Determine if the vma_is_hugetlb() function is present.
++            #
++            CODE="
++            #include <linux/hugetlb.h>
++            int conftest_vma_is_hugetlb(struct vm_area_struct *vma) {
++                return vma_is_hugetlb();
++            }"
++
++            compile_check_conftest "$CODE" "NV_VMA_IS_HUGETLB_PRESENT" "" "functions"
++        ;;
++
+         platform_driver_struct_remove_returns_void)
+             #
+             # Determine if the 'platform_driver' structure 'remove' function

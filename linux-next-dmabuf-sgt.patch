@@ -1,0 +1,29 @@
+--- a/nvidia/nv-dmabuf.c
++++ b/nvidia/nv-dmabuf.c
+@@ -1845,7 +1845,11 @@
+         nv_dma_buf->direction = DMA_BIDIRECTIONAL;
+     }
+ 
++    #if defined(NV_DMA_BUF_MAP_SGT_PRESENT)
++    map_sgt = dma_buf_map_sgt(dma_attach, nv_dma_buf->direction);
++    #else
+     map_sgt = dma_buf_map_attachment(dma_attach, nv_dma_buf->direction);
++    #endif
+     if (IS_ERR_OR_NULL(map_sgt))
+     {
+         nv_printf(NV_DBG_ERRORS, "Can't map dma attachment!\n");
+@@ -1921,8 +1925,13 @@
+     }
+ 
+     nv_dma_buf = (nv_dma_buf_t *)import_priv;
++    #if defined(NV_DMA_BUF_MAP_SGT_PRESENT)
++    dma_buf_unmap_sgt(nv_dma_buf->dma_attach, nv_dma_buf->sgt,
++                        nv_dma_buf->direction);
++    #else
+     dma_buf_unmap_attachment(nv_dma_buf->dma_attach, nv_dma_buf->sgt,
+-                             nv_dma_buf->direction);
++                                nv_dma_buf->direction);
++    #endif
+     dma_buf_detach(nv_dma_buf->dma_buf, nv_dma_buf->dma_attach);
+     dma_buf_put(nv_dma_buf->dma_buf);
+ 

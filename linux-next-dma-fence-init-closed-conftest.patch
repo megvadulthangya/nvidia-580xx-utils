@@ -1,0 +1,25 @@
+--- a/conftest.sh
++++ b/conftest.sh
+@@ -4294,6 +4294,22 @@
+             compile_check_conftest "$CODE" "NV_MEMORY_FAILURE_MF_SW_SIMULATED_DEFINED" "" "types"
+         ;;
+ 
++        dma_fence_init_has_flags)
++            #
++            # Determine if dma_fence_init() accepts the flags argument.
++            # The five-argument call fails against the new six-argument
++            # prototype. NVIDIA's "functions" conftest logic defines the
++            # feature macro when this test fails to compile.
++            #
++            CODE="
++            #include <linux/dma-fence.h>
++            void conftest_dma_fence_init_has_flags(void) {
++                dma_fence_init(NULL, NULL, NULL, 0, 0);
++            }"
++
++            compile_check_conftest "$CODE" "NV_DMA_FENCE_INIT_HAS_FLAGS" "" "functions"
++        ;;
++
+         fence_ops_use_64bit_seqno)
+             #
+             # Determine if dma_fence_ops has the use_64bit_seqno member

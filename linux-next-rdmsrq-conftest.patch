@@ -1,0 +1,25 @@
+--- a/conftest.sh
++++ b/conftest.sh
+@@ -1426,6 +1426,22 @@
+             compile_check_conftest "$CODE" "NV_GET_DEV_PAGEMAP_HAS_PGMAP_ARG" "" "types"
+         ;;
+ 
++        rdmsrq_returns_value)
++            #
++            # Determine whether rdmsrq() returns the MSR value.
++            #
++            # Older kernels use rdmsrq(msr, value), while newer kernels
++            # use rdmsrq(msr).
++            #
++            CODE="
++            #include <asm/msr.h>
++            unsigned long long conftest_rdmsrq_returns_value(void) {
++                return rdmsrq(0);
++            }"
++
++            compile_check_conftest "$CODE" "NV_RDMSRQ_RETURNS_VALUE" "" "types"
++        ;;
++
+         zone_device_page_init_has_pgmap_and_order_args)
+             #
+             # Determine if the zone_device_page_init() has two additional

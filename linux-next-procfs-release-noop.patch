@@ -1,0 +1,11 @@
+--- a/common/inc/nv-procfs-utils.h
++++ b/common/inc/nv-procfs-utils.h
+@@ -144,7 +144,7 @@
+ }
+ 
+ #define NV_PROCFS_OPEN_SEQ(file, show, data) nv_procfs_attach_private(file, data)
+-#define NV_PROCFS_RELEASE_SEQ(inode, file) ((void)(inode), (void)(file), 0)
++#define NV_PROCFS_RELEASE_SEQ(inode, file) do { (void)(inode); (void)(file); } while (0)
+ 
+ #else /* !NV_PROC_OPS_WRITE_BUF_PRESENT */
+ 
