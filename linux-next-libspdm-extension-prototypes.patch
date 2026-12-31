@@ -1,0 +1,58 @@
+--- a/nvidia/nvspdm_cryptlib_extensions.h
++++ b/nvidia/nvspdm_cryptlib_extensions.h
+@@ -40,6 +40,55 @@
+         uint8_t *data_out, size_t *data_out_size);
+ bool libspdm_check_crypto_backend(void);
+ 
++/* Kernel-side declarations for libspdm extension implementations. */
++bool libspdm_random_seed(const uint8_t *seed, size_t seed_size);
++
++#if LIBSPDM_SHA256_SUPPORT
++bool libspdm_hkdf_sha256_extract_and_expand(const uint8_t *key, size_t key_size,
++                                            const uint8_t *salt, size_t salt_size,
++                                            const uint8_t *info, size_t info_size,
++                                            uint8_t *out, size_t out_size);
++#endif
++#if LIBSPDM_SHA384_SUPPORT
++bool libspdm_hkdf_sha384_extract_and_expand(const uint8_t *key, size_t key_size,
++                                            const uint8_t *salt, size_t salt_size,
++                                            const uint8_t *info, size_t info_size,
++                                            uint8_t *out, size_t out_size);
++#endif
++#if LIBSPDM_SHA512_SUPPORT
++bool libspdm_hkdf_sha512_extract_and_expand(const uint8_t *key, size_t key_size,
++                                            const uint8_t *salt, size_t salt_size,
++                                            const uint8_t *info, size_t info_size,
++                                            uint8_t *out, size_t out_size);
++#endif
++
++bool libspdm_ec_set_pub_key(void *ec_context, const uint8_t *public_key,
++                            size_t public_key_size);
++bool libspdm_ec_get_pub_key(void *ec_context, uint8_t *public_key,
++                            size_t *public_key_size);
++bool libspdm_ec_check_key(const void *ec_context);
++
++bool libspdm_x509_get_common_name(const uint8_t *cert, size_t cert_size,
++                                  char *common_name, size_t *common_name_size);
++bool libspdm_x509_get_organization_name(const uint8_t *cert, size_t cert_size,
++                                        char *name_buffer, size_t *name_buffer_size);
++bool libspdm_x509_get_issuer_common_name(const uint8_t *cert, size_t cert_size,
++                                         char *common_name, size_t *common_name_size);
++bool libspdm_x509_get_issuer_orgnization_name(const uint8_t *cert, size_t cert_size,
++                                              char *name_buffer, size_t *name_buffer_size);
++bool libspdm_x509_construct_certificate(const uint8_t *cert, size_t cert_size,
++                                        uint8_t **single_x509_cert);
++bool libspdm_x509_construct_certificate_stack(uint8_t **x509_stack, ...);
++void libspdm_x509_free(void *x509_cert);
++void libspdm_x509_stack_free(void *x509_stack);
++bool libspdm_x509_get_tbs_cert(const uint8_t *cert, size_t cert_size,
++                               uint8_t **tbs_cert, size_t *tbs_cert_size);
++bool libspdm_gen_x509_csr(size_t hash_nid, size_t asym_nid,
++                          uint8_t *requester_info, size_t requester_info_length,
++                          void *context, char *subject_name,
++                          size_t *csr_len, uint8_t **csr_pointer);
++
++
+ bool libspdm_encode_base64(const uint8_t *src, uint8_t *dst, size_t srclen, size_t *p_dstlen);
+ bool libspdm_decode_base64(const uint8_t *src, uint8_t *dst, size_t srclen, size_t *p_dstlen);
+ bool libspdm_pem_to_der(const uint8_t *pem_cert, uint8_t *der_cert, size_t pem_size, size_t *p_der_size);

@@ -1,0 +1,34 @@
+--- a/nvidia/libspdm_x509.c
++++ b/nvidia/libspdm_x509.c
+@@ -26,6 +26,7 @@
+ */
+ 
+ #include "internal_crypt_lib.h"
++#include "nvspdm_cryptlib_extensions.h"
+ 
+ #ifdef USE_LKCA
+ #include <crypto/public_key.h>
+@@ -61,7 +62,6 @@
+     static const uint8_t base64[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+     size_t i;
+     size_t tmp;
+-    size_t size;
+     uint8_t *ptr = dst;
+ 
+     for (i = 0; (i + 2) < srclen; i += 3)
+@@ -611,6 +611,7 @@
+     return false;
+ }
+ 
++#if LIBSPDM_ADDITIONAL_CHECK_CERT
+ bool libspdm_x509_get_signature_algorithm(const uint8_t *cert,
+                                           size_t cert_size, uint8_t *oid,
+                                           size_t *oid_size)
+@@ -618,6 +619,7 @@
+     LIBSPDM_ASSERT(false);
+     return false;
+ }
++#endif /* LIBSPDM_ADDITIONAL_CHECK_CERT */
+ 
+ bool libspdm_x509_get_extension_data(const uint8_t *cert, size_t cert_size,
+                                      const uint8_t *oid, size_t oid_size,

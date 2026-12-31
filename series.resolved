@@ -74,3 +74,10 @@ closed-kernel|linux-next-nv-mmap-refcount-result.patch
 
 # libspdm_check_crypto_backend prototype
 open-kernel|linux-next-libspdm-check-crypto-backend-prototype.patch
+
+# libspdm extension prototypes and low-risk warning cleanup
+open-kernel|linux-next-libspdm-extension-prototypes.patch
+open-kernel|linux-next-libspdm-rand-prototype-include.patch
+open-kernel|linux-next-libspdm-hkdf-prototype-include.patch
+open-kernel|linux-next-libspdm-ec-prototype-include.patch
+open-kernel|linux-next-libspdm-x509-warning-cleanup.patch

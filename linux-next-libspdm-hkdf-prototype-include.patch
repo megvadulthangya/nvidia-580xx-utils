@@ -1,0 +1,10 @@
+--- a/nvidia/libspdm_hkdf_sha.c
++++ b/nvidia/libspdm_hkdf_sha.c
+@@ -25,6 +25,7 @@
+ */
+ 
+ #include "internal_crypt_lib.h"
++#include "nvspdm_cryptlib_extensions.h"
+ 
+ bool libspdm_hkdf_sha256_extract_and_expand(const uint8_t *key, size_t key_size,
+                                             const uint8_t *salt, size_t salt_size,

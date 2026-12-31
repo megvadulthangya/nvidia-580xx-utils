@@ -1,0 +1,10 @@
+--- a/nvidia/libspdm_ec.c
++++ b/nvidia/libspdm_ec.c
+@@ -25,6 +25,7 @@
+ */
+ 
+ #include "internal_crypt_lib.h"
++#include "nvspdm_cryptlib_extensions.h"
+ 
+ static bool lkca_ecdsa_sign(void *ec_context,
+                             const uint8_t *message_hash, size_t hash_size,

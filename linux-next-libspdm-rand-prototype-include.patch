@@ -1,0 +1,10 @@
+--- a/nvidia/libspdm_rand.c
++++ b/nvidia/libspdm_rand.c
+@@ -22,6 +22,7 @@
+ */
+ 
+ #include "internal_crypt_lib.h"
++#include "nvspdm_cryptlib_extensions.h"
+ 
+ // This is non-gpl symbol and not part of LKCA so no need to stub it out
+ bool libspdm_random_bytes(uint8_t *output, size_t size)
