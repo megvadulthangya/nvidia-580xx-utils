@@ -1,0 +1,11 @@
+--- a/src/common/displayport/inc/dp_evoadapter2x.h
++++ b/src/common/displayport/inc/dp_evoadapter2x.h
+@@ -138,6 +138,8 @@
+         NV0073_CTRL_CMD_DP2X_LINK_TRAINING_CTRL_PARAMS ltRmParams;
+ 
+     public:
++        using EvoMainLink::setFlushMode;
++        using EvoMainLink::clearFlushMode;
+         virtual bool queryGPUCapability();
+         virtual bool queryAndUpdateDfpParams();
+         virtual void updateFallbackMap(NvU32 maxLaneCount, LinkRate maxLinkRate, NvU32 uhbrCaps = 0);

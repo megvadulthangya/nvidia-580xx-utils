@@ -81,3 +81,5 @@ open-kernel|linux-next-libspdm-rand-prototype-include.patch
 open-kernel|linux-next-libspdm-hkdf-prototype-include.patch
 open-kernel|linux-next-libspdm-ec-prototype-include.patch
 open-kernel|linux-next-libspdm-x509-warning-cleanup.patch
+
+open-root|linux-next-displayport-overloaded-virtual.patch

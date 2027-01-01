@@ -179,6 +179,7 @@ source=(
         'linux-next-libspdm-hkdf-prototype-include.patch'
         'linux-next-libspdm-ec-prototype-include.patch'
         'linux-next-libspdm-x509-warning-cleanup.patch'
+        'linux-next-displayport-overloaded-virtual.patch'
         'series.resolved')
 sha256sums=('f770d2741f01bc12cd7a48adb9c2ee9340724b90ef65fea793ed39f6c3e88266'
             'be99ff3def641bb900c2486cce96530394c5dc60548fc4642f19d3a4c784134d'
@@ -229,7 +230,8 @@ sha256sums=('f770d2741f01bc12cd7a48adb9c2ee9340724b90ef65fea793ed39f6c3e88266'
             'b33bc5aa34f06b2bcf69baf9e3e27d9a7292caebd696ada3ce119a3e45c65bfe'
             'f80221dedcf8bd494f6855cfa24d5efb6646266c3419376434ada6ec5c3546c0'
             'ab5edbe0d869a7752e6609459a790581c58e52c15d386b81b2ffc8fd3ffe4c96'
-            'ea680b82a2cad07df7f30a761d9f52cbd679533f02dc2b92ab5a4c84b10f777c')
+            '945196e7a250b1113a1f864eed5486eef8ace7f98d96567139629ad9cad7d1db'
+            '10f2c8ddf40c6cbc065d5c18530f2142bbb1d1cf440c96c8505e44849e938b76')
 
 # =============================================================================
 # MPATCH WRAPPER
