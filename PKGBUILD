@@ -224,11 +224,11 @@ sha256sums=('f770d2741f01bc12cd7a48adb9c2ee9340724b90ef65fea793ed39f6c3e88266'
             '80afa4ef093e58c431de893f143af7c6ae907562909d3a54aeba4a9aaa1287d5'
             '9d334c540223fb7976b6e5c2bbfed6c9dad7d910da8237386caca0f005351a9d'
             '28f494673f761263bd4c780ded197f28359aedbb2287b3cbb4ab89a912e6b510'
-            'e784760ce478b8076c1fdcdb2c02400e93ab5193de12577db3a09bf2154dae3f'
+            'bee2b0d67d6837e42aab7b34685db48a70ab88f73d50a18aa1ba62746767be14'
             '4d0706f04a30b2c78f2c2d0d869482e22e035f70f5a8f30dec5848a8e3e01cbd'
             'b33bc5aa34f06b2bcf69baf9e3e27d9a7292caebd696ada3ce119a3e45c65bfe'
             'f80221dedcf8bd494f6855cfa24d5efb6646266c3419376434ada6ec5c3546c0'
-            '75e969d57ca3b4f29cb23ceb06242b95e0c005fca0f3a421162f21719bad1f05'
+            'ab5edbe0d869a7752e6609459a790581c58e52c15d386b81b2ffc8fd3ffe4c96'
             'ea680b82a2cad07df7f30a761d9f52cbd679533f02dc2b92ab5a4c84b10f777c')
 
 # =============================================================================

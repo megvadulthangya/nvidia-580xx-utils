@@ -16,19 +16,3 @@
      uint8_t *ptr = dst;
  
      for (i = 0; (i + 2) < srclen; i += 3)
-@@ -611,6 +611,7 @@
-     return false;
- }
- 
-+#if LIBSPDM_ADDITIONAL_CHECK_CERT
- bool libspdm_x509_get_signature_algorithm(const uint8_t *cert,
-                                           size_t cert_size, uint8_t *oid,
-                                           size_t *oid_size)
-@@ -618,6 +619,7 @@
-     LIBSPDM_ASSERT(false);
-     return false;
- }
-+#endif /* LIBSPDM_ADDITIONAL_CHECK_CERT */
- 
- bool libspdm_x509_get_extension_data(const uint8_t *cert, size_t cert_size,
-                                      const uint8_t *oid, size_t oid_size,

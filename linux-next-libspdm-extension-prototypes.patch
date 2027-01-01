@@ -1,6 +1,6 @@
 --- a/nvidia/nvspdm_cryptlib_extensions.h
 +++ b/nvidia/nvspdm_cryptlib_extensions.h
-@@ -40,6 +40,55 @@
+@@ -40,6 +40,59 @@
          uint8_t *data_out, size_t *data_out_size);
  bool libspdm_check_crypto_backend(void);
  
@@ -31,6 +31,10 @@
 +bool libspdm_ec_get_pub_key(void *ec_context, uint8_t *public_key,
 +                            size_t *public_key_size);
 +bool libspdm_ec_check_key(const void *ec_context);
++
++bool libspdm_x509_get_signature_algorithm(const uint8_t *cert,
++                                          size_t cert_size, uint8_t *oid,
++                                          size_t *oid_size);
 +
 +bool libspdm_x509_get_common_name(const uint8_t *cert, size_t cert_size,
 +                                  char *common_name, size_t *common_name_size);
