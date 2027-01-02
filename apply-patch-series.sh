@@ -8,7 +8,7 @@ fi
 
 # GNU patch fuzz factor: 0 requires all context lines to match.
 # Override per build with PATCH_FUZZ=1, PATCH_FUZZ=2, etc.
-PATCH_FUZZ=${PATCH_FUZZ:-2}
+PATCH_FUZZ=${PATCH_FUZZ:-0}
 if [[ ! "$PATCH_FUZZ" =~ ^[0-9]+$ ]]; then
     printf 'ERROR: PATCH_FUZZ must be a non-negative integer: %s\n' "$PATCH_FUZZ" >&2
     exit 2
