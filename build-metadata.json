@@ -1,0 +1,124 @@
+{
+  "driver_family": "580xx",
+  "source_repository": "megvadulthangya/nvidia-580xx-utils",
+  "source_branch": "develop",
+  "source_sha": "8bd4895096dc0c3041ed403298e516efedaba3aa",
+  "kernel_repository": "megvadulthangya/nvidia-580xx",
+  "kernel_branch": "develop",
+  "manjaro_branch": "testing",
+  "utils_pkgver": "580.196.11",
+  "utils_pkgrel": "1",
+  "kernel_matrix": [
+    {
+      "kernel": "linux-next",
+      "variant": "normal",
+      "package": "${_linuxprefix}-nvidia-580xx"
+    },
+    {
+      "kernel": "linux61",
+      "variant": "normal",
+      "package": "${_linuxprefix}-nvidia-580xx"
+    },
+    {
+      "kernel": "linux61-rt",
+      "variant": "rt",
+      "package": "${_linuxprefix}-nvidia-580xx"
+    },
+    {
+      "kernel": "linux612",
+      "variant": "normal",
+      "package": "${_linuxprefix}-nvidia-580xx"
+    },
+    {
+      "kernel": "linux612-rt",
+      "variant": "rt",
+      "package": "${_linuxprefix}-nvidia-580xx"
+    },
+    {
+      "kernel": "linux618",
+      "variant": "normal",
+      "package": "${_linuxprefix}-nvidia-580xx"
+    },
+    {
+      "kernel": "linux66",
+      "variant": "normal",
+      "package": "${_linuxprefix}-nvidia-580xx"
+    },
+    {
+      "kernel": "linux66-rt",
+      "variant": "rt",
+      "package": "${_linuxprefix}-nvidia-580xx"
+    },
+    {
+      "kernel": "linux73",
+      "variant": "normal",
+      "package": "${_linuxprefix}-nvidia-580xx"
+    },
+    {
+      "kernel": "linux74",
+      "variant": "normal",
+      "package": "${_linuxprefix}-nvidia-580xx"
+    },
+    {
+      "kernel": "linux75",
+      "variant": "normal",
+      "package": "${_linuxprefix}-nvidia-580xx"
+    },
+    {
+      "kernel": "linux-next",
+      "variant": "normal",
+      "package": "${_linuxprefix}-nvidia-580xx-open"
+    },
+    {
+      "kernel": "linux61",
+      "variant": "normal",
+      "package": "${_linuxprefix}-nvidia-580xx-open"
+    },
+    {
+      "kernel": "linux61-rt",
+      "variant": "rt",
+      "package": "${_linuxprefix}-nvidia-580xx-open"
+    },
+    {
+      "kernel": "linux612",
+      "variant": "normal",
+      "package": "${_linuxprefix}-nvidia-580xx-open"
+    },
+    {
+      "kernel": "linux612-rt",
+      "variant": "rt",
+      "package": "${_linuxprefix}-nvidia-580xx-open"
+    },
+    {
+      "kernel": "linux618",
+      "variant": "normal",
+      "package": "${_linuxprefix}-nvidia-580xx-open"
+    },
+    {
+      "kernel": "linux66",
+      "variant": "normal",
+      "package": "${_linuxprefix}-nvidia-580xx-open"
+    },
+    {
+      "kernel": "linux66-rt",
+      "variant": "rt",
+      "package": "${_linuxprefix}-nvidia-580xx-open"
+    },
+    {
+      "kernel": "linux73",
+      "variant": "normal",
+      "package": "${_linuxprefix}-nvidia-580xx-open"
+    },
+    {
+      "kernel": "linux74",
+      "variant": "normal",
+      "package": "${_linuxprefix}-nvidia-580xx-open"
+    },
+    {
+      "kernel": "linux75",
+      "variant": "normal",
+      "package": "${_linuxprefix}-nvidia-580xx-open"
+    }
+  ],
+  "run_started_utc": "2027-01-02T16:15:57.380154+00:00"
+}

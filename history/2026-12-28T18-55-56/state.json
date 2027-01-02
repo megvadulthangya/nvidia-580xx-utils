@@ -1,0 +1,166 @@
+{
+  "builds": {
+    "580xx/normal/linux-next-nvidia-580xx": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 0,
+      "status": "not-built",
+      "suspicious_total": 0
+    },
+    "580xx/normal/linux-next-nvidia-580xx-open": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 0,
+      "status": "not-built",
+      "suspicious_total": 0
+    },
+    "580xx/normal/linux61-nvidia-580xx": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 0,
+      "status": "not-built",
+      "suspicious_total": 0
+    },
+    "580xx/normal/linux61-nvidia-580xx-open": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 0,
+      "status": "not-built",
+      "suspicious_total": 0
+    },
+    "580xx/normal/linux612-nvidia-580xx": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 0,
+      "status": "not-built",
+      "suspicious_total": 0
+    },
+    "580xx/normal/linux612-nvidia-580xx-open": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 0,
+      "status": "not-built",
+      "suspicious_total": 0
+    },
+    "580xx/normal/linux618-nvidia-580xx": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 0,
+      "status": "not-built",
+      "suspicious_total": 0
+    },
+    "580xx/normal/linux618-nvidia-580xx-open": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 0,
+      "status": "not-built",
+      "suspicious_total": 0
+    },
+    "580xx/normal/linux66-nvidia-580xx": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 0,
+      "status": "not-built",
+      "suspicious_total": 0
+    },
+    "580xx/normal/linux66-nvidia-580xx-open": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 0,
+      "status": "not-built",
+      "suspicious_total": 0
+    },
+    "580xx/normal/linux73-nvidia-580xx": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 0,
+      "status": "not-built",
+      "suspicious_total": 0
+    },
+    "580xx/normal/linux73-nvidia-580xx-open": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 0,
+      "status": "not-built",
+      "suspicious_total": 0
+    },
+    "580xx/normal/linux74-580xx-open": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 0,
+      "status": "not-built",
+      "suspicious_total": 0
+    },
+    "580xx/normal/linux74-nvidia-580xx": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 0,
+      "status": "not-built",
+      "suspicious_total": 0
+    },
+    "580xx/rt/linux61-rt-nvidia-580xx": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 0,
+      "status": "not-built",
+      "suspicious_total": 0
+    },
+    "580xx/rt/linux61-rt-nvidia-580xx-open": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 0,
+      "status": "not-built",
+      "suspicious_total": 0
+    },
+    "580xx/rt/linux612-rt-nvidia-580xx": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 0,
+      "status": "not-built",
+      "suspicious_total": 0
+    },
+    "580xx/rt/linux612-rt-nvidia-580xx-open": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 0,
+      "status": "not-built",
+      "suspicious_total": 0
+    },
+    "580xx/rt/linux66-rt-nvidia-580xx": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 0,
+      "status": "not-built",
+      "suspicious_total": 0
+    },
+    "580xx/rt/linux66-rt-nvidia-580xx-open": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 0,
+      "status": "not-built",
+      "suspicious_total": 0
+    }
+  },
+  "clean_signatures": {},
+  "timestamp": "2026-12-28T18-55-56"
+}

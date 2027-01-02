@@ -1,0 +1,182 @@
+{
+  "builds": {
+    "580xx-open/normal/linux-next-nvidia-580xx-open": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 13832,
+      "status": "clean",
+      "suspicious_total": 0
+    },
+    "580xx-open/normal/linux61-nvidia-580xx-open": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 39185,
+      "status": "clean",
+      "suspicious_total": 0
+    },
+    "580xx-open/normal/linux612-nvidia-580xx-open": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 13774,
+      "status": "clean",
+      "suspicious_total": 0
+    },
+    "580xx-open/normal/linux618-nvidia-580xx-open": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 13832,
+      "status": "clean",
+      "suspicious_total": 0
+    },
+    "580xx-open/normal/linux66-nvidia-580xx-open": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 13808,
+      "status": "clean",
+      "suspicious_total": 0
+    },
+    "580xx-open/normal/linux73-nvidia-580xx-open": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 13832,
+      "status": "clean",
+      "suspicious_total": 0
+    },
+    "580xx-open/normal/linux74-nvidia-580xx-open": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 13832,
+      "status": "clean",
+      "suspicious_total": 0
+    },
+    "580xx-open/normal/linux75-nvidia-580xx-open": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 13832,
+      "status": "clean",
+      "suspicious_total": 0
+    },
+    "580xx-open/rt/linux61-rt-nvidia-580xx-open": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 39186,
+      "status": "clean",
+      "suspicious_total": 0
+    },
+    "580xx-open/rt/linux612-rt-nvidia-580xx-open": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 13780,
+      "status": "clean",
+      "suspicious_total": 0
+    },
+    "580xx-open/rt/linux66-rt-nvidia-580xx-open": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 13808,
+      "status": "clean",
+      "suspicious_total": 0
+    },
+    "580xx/normal/linux-next-nvidia-580xx": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 47487,
+      "status": "clean",
+      "suspicious_total": 0
+    },
+    "580xx/normal/linux61-nvidia-580xx": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 138003,
+      "status": "clean",
+      "suspicious_total": 0
+    },
+    "580xx/normal/linux612-nvidia-580xx": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 47487,
+      "status": "clean",
+      "suspicious_total": 0
+    },
+    "580xx/normal/linux618-nvidia-580xx": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 47487,
+      "status": "clean",
+      "suspicious_total": 0
+    },
+    "580xx/normal/linux66-nvidia-580xx": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 47487,
+      "status": "clean",
+      "suspicious_total": 0
+    },
+    "580xx/normal/linux73-nvidia-580xx": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 47487,
+      "status": "clean",
+      "suspicious_total": 0
+    },
+    "580xx/normal/linux74-nvidia-580xx": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 47487,
+      "status": "clean",
+      "suspicious_total": 0
+    },
+    "580xx/normal/linux75-nvidia-580xx": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 47487,
+      "status": "clean",
+      "suspicious_total": 0
+    },
+    "580xx/rt/linux61-rt-nvidia-580xx": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 138003,
+      "status": "clean",
+      "suspicious_total": 0
+    },
+    "580xx/rt/linux612-rt-nvidia-580xx": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 47487,
+      "status": "clean",
+      "suspicious_total": 0
+    },
+    "580xx/rt/linux66-rt-nvidia-580xx": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 47487,
+      "status": "clean",
+      "suspicious_total": 0
+    }
+  },
+  "clean_signatures": {},
+  "timestamp": "2027-01-01T19-12-46"
+}

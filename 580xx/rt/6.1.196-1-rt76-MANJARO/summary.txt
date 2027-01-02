@@ -1,0 +1,20 @@
+build:           linux61-rt-nvidia-580xx
+driver:          580xx
+variant:         rt
+kernel:          6.1.196-1-rt76-MANJARO
+nvidia version:  580.196.11
+status:          clean
+log path:        /build/sources/nvidia-580xx/rt-kernels/linux61-rt-nvidia-580xx/src/nvidia/580.196.11/6.1.196-1-rt76-MANJARO/x86_64/log/make.log
+log size:        23241615 bytes
+log lines:       138473
+build dir:       /build/sources/nvidia-580xx/rt-kernels/linux61-rt-nvidia-580xx
+raw log:         make.log.zst
+
+errors:          0
+warnings clean:  0  (unique: 0)
+warnings noise:  138003  (unique: 8)
+suspicious:      0  (unique: 0)
+modules on disk: 5  [nvidia, nvidia-drm, nvidia-modeset, nvidia-peermem, nvidia-uvm]
+log LD [M]:      ['nvidia', 'nvidia-drm', 'nvidia-modeset', 'nvidia-peermem', 'nvidia-uvm']
+log MODPOST:     yes
+log cached:      no

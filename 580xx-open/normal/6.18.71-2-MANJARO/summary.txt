@@ -1,0 +1,20 @@
+build:           linux618-nvidia-580xx-open
+driver:          580xx-open
+variant:         normal
+kernel:          6.18.71-2-MANJARO
+nvidia version:  580.196.11
+status:          clean
+log path:        /build/sources/nvidia-580xx/normal-kernels/linux618-nvidia-580xx-open/src/nvidia/580.196.11/6.18.71-2-MANJARO/x86_64/log/make.log
+log size:        1727077 bytes
+log lines:       15588
+build dir:       /build/sources/nvidia-580xx/normal-kernels/linux618-nvidia-580xx-open
+raw log:         make.log.zst
+
+errors:          0
+warnings clean:  0  (unique: 0)
+warnings noise:  13832  (unique: 2)
+suspicious:      0  (unique: 0)
+modules on disk: 5  [nvidia, nvidia-drm, nvidia-modeset, nvidia-peermem, nvidia-uvm]
+log LD [M]:      ['nvidia', 'nvidia-drm', 'nvidia-modeset', 'nvidia-peermem', 'nvidia-uvm']
+log MODPOST:     yes
+log cached:      no
