@@ -1,0 +1,51 @@
+   17440  warning: objtool: <func>+0xADDR: missing int3 after ret
+   14020  warning: objtool: <func>+0xADDR: 'naked' return found in RETHUNK build
+      34  warning: objtool: <func>+0xADDR: data relocation to !ENDBR: <func>+0xADDR
+       9  warning: uild
+       9  warning:
+       9  warning: und in RETHUNK build
+       8  warning: d
+       7  warning: ld
+       6  warning: ild
+       6  warning: UNK build
+       5  warning: ound in RETHUNK build
+       5  warning:  return found in RETHUNK build
+       5  warning: HUNK build
+       5  warning: <func>+0xADDR
+       4  warning: n RETHUNK build
+       4  warning:  found in RETHUNK build
+       4  warning: ' return found in RETHUNK build
+       4  warning: ed' return found in RETHUNK build
+       4  warning:  RETHUNK build
+       3  warning: ETHUNK build
+       3  warning: d in RETHUNK build
+       3  warning:  in RETHUNK build
+       3  warning: rn found in RETHUNK build
+       3  warning: build
+       3  warning: return found in RETHUNK build
+       3  warning: n found in RETHUNK build
+       3  warning: aked' return found in RETHUNK build
+       2  warning: K build
+       2  warning: NK build
+       2  warning: found in RETHUNK build
+       2  warning: turn found in RETHUNK build
+       2  warning: RETHUNK build
+       2  warning: 0xADDR: 'naked' return found in RETHUNK build
+       2  warning: d' return found in RETHUNK build
+       2  warning: ked' return found in RETHUNK build
+       2  warning: THUNK build
+       2  warning: eturn found in RETHUNK build
+       1  warning: arning: objtool: <func>+0xADDR: 'naked' return found in RETHUNK build
+       1  warning:  build
+       1  warning: 1: 'naked' return found in RETHUNK build
+       1  warning: in RETHUNK build
+       1  warning: x120: 'naked' return found in RETHUNK build
+       1  warning: : 'naked' return found in RETHUNK build
+       1  warning:  'naked' return found in RETHUNK build
+       1  warning: urn found in RETHUNK build
+       1  warning: 'naked' return found in RETHUNK build
+       1  warning: a6: 'naked' return found in RETHUNK build
+       1  warning: 4: 'naked' return found in RETHUNK build
+       1  warning: 80: 'naked' return found in RETHUNK build
+       1  warning: nd in RETHUNK build
+       1  warning: naked' return found in RETHUNK build

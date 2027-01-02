@@ -1,0 +1,10 @@
+DKMS (dkms-3.5.2) make.log for nvidia/580.196.11 for kernel 6.12.123-1-rt28-MANJARO (x86_64)
+Sat Jan  2 01:20:16 AM UTC 2027
+
+Building module(s)
+# command: 'make' -j4 IGNORE_PREEMPT_RT_PRESENCE=1 NV_EXCLUDE_BUILD_MODULES='' KERNEL_UNAME=6.12.123-1-rt28-MANJARO modules
+make[1]: Entering directory '/usr/lib/modules/6.12.123-1-rt28-MANJARO/build'
+  SYMLINK /build/sources/nvidia-580xx/rt-kernels/linux612-rt-nvidia-580xx/src/nvidia/580.196.11/build/nvidia/nv-kernel.o
+  SYMLINK /build/sources/nvidia-580xx/rt-kernels/linux612-rt-nvidia-580xx/src/nvidia/580.196.11/build/nvidia-modeset/nv-modeset-kernel.o
+ CONFTEST: set_pages_uc
+ CONFTEST: dma_buf_map_sgt

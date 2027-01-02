@@ -1,0 +1,2 @@
+   47486  warning: objtool: <func>+0xADDR: 'naked' return found in RETHUNK build
+       1  warning: objtool:   LD [M]  /build/sources/nvidia-580xx/normal-kernels/linux66-nvidia-580xx/src/nvidia/580.196.11/build/nvidia-drm.o
